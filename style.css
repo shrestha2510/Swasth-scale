@@ -1,0 +1,81 @@
+/* General body styling */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f9f9f9; /* Light gray background */
+    color: #333; /* Dark gray for text */
+  }
+  
+  /* Header styling */
+  header {
+    background-color: #000; /* Black navbar */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  }
+  
+  .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff; /* White brand text */
+  }
+  
+  .nav-link {
+    font-size: 1rem;
+    margin-left: 1rem;
+    color: #ccc; /* Light gray links */
+  }
+  
+  .nav-link:hover {
+    color: #fff; /* Highlight on hover */
+    text-decoration: underline;
+  }
+  
+  /* Main content styling */
+  h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #000; /* Black heading */
+  }
+  
+  .main-content a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .main-content img {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    filter: grayscale(100%); /* Black and white image effect */
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .main-content img:hover {
+    transform: scale(1.05); /* Subtle zoom-in effect */
+    filter: grayscale(0); /* Revert to color on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Enhanced shadow */
+  }
+  
+  .main-content h3 {
+    margin-top: 10px;
+    font-size: 1.5rem;
+    color: #555; /* Medium gray for subheadings */
+  }
+  
+  /* Footer Styling */
+  footer {
+    background-color: #000; /* Black footer */
+    color: #ccc; /* Light gray text */
+    padding: 10px 0;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  
+  /* Media queries for responsiveness */
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2rem;
+    }
+  
+    .main-content img {
+      width: 90%; /* Ensure images don't overflow on small screens */
+    }
+  }
+  

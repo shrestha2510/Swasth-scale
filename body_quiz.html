@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Body Type Quiz</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: url('bq.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+    .option {
+      cursor: pointer;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      transition: all 0.3s ease;
+      background-color: #fff;
+      color: #000;
+    }
+    .option:hover {
+      background-color: #f8f9fa;
+      border-color: #000;
+    }
+    .option.active {
+      background-color: #343a40;
+      color: #fff;
+      border-color: #343a40;
+    }
+    header.navbar {
+      background-color: rgba(0, 0, 0, 0.8); /* Transparent header */
+    }
+    main.container {
+      background-color: rgba(255, 255, 255, 0.9); /* Slightly opaque container */
+      border-radius: 10px;
+      padding: 20px;
+    }
+    h2, p.fw-bold {
+      color: #000; /* Black color for the title and questions */
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">SWASTH SCALE</a>
+    </div>
+  </header>
+
+  <main class="container mt-5">
+    <h2 class="text-center">Body Type Quiz</h2>
+    <form id="quizForm" class="mt-4">
+      <!-- Question 1 -->
+      <div class="mb-4">
+        <p class="fw-bold" >Question 1: What is your build like?</p>
+        <div class="row gx-2">
+          <div class="col-md-4">
+            <div class="option" data-value="endomorph" data-question="q1">Broad and stocky</div>
+          </div>
+          <div class="col-md-4">
+            <div class="option" data-value="mesomorph" data-question="q1">Muscular and athletic</div>
+          </div>
+          <div class="col-md-4">
+            <div class="option" data-value="ectomorph" data-question="q1">Thin and lean</div>
+          </div>
+        </div>
+      </div>
+      <!-- Question 2 -->
+      <div class="mb-4">
+        <p class="fw-bold" >Question 2: How easily do you gain weight?</p>
+        <div class="row gx-2">
+          <div class="col-md-4">
+            <div class="option" data-value="endomorph" data-question="q2">Very easily</div>
+          </div>
+          <div class="col-md-4">
+            <div class="option" data-value="mesomorph" data-question="q2">Moderate</div>
+          </div>
+          <div class="col-md-4">
+            <div class="option" data-value="ectomorph" data-question="q2">Hardly at all</div>
+          </div>
+        </div>
+      </div>
+      <!-- Question 3 -->
+      <div class="mb-4">
+        <p class="fw-bold">Question 3: What best describes your metabolism?</p>
+        <div class="row gx-2">
+          <div class="col-md-4">
+            <div class="option" data-value="endomorph" data-question="q3">Slow</div>
+          </div>
+          <div class="col-md-4">
+            <div class="option" data-value="mesomorph" data-question="q3">Balanced</div>
+          </div>
+          <div class="col-md-4">
+            <div class="option" data-value="ectomorph" data-question="q3">Fast</div>
+          </div>
+        </div>
+      </div>
+      <!-- Question 4 -->
+      <div class="mb-4">
+        <p class="fw-bold">Question 4: How would you describe your limb length?</p>
+        <div class="row gx-2">
+          <div class="col-md-4">
+            <div class="option" data-value="endomorph" data-question="q4">Short</div>
+          </div>
+          <div class="col-md-4">
+            <div class="option" data-value="mesomorph" data-question="q4">Average</div>
+          </div>
+          <div class="col-md-4">
+            <div class="option" data-value="ectomorph" data-question="q4">Long</div>
+          </div>
+        </div>
+      </div>
+      <!-- Question 5 -->
+      <div class="mb-4">
+        <p class="fw-bold">Question 5: How do you respond to exercise?</p>
+        <div class="row gx-2">
+          <div class="col-md-4">
+            <div class="option" data-value="endomorph" data-question="q5">Struggle to see results</div>
+          </div>
+          <div class="col-md-4">
+            <div class="option" data-value="mesomorph" data-question="q5">See results quickly</div>
+          </div>
+          <div class="col-md-4">
+            <div class="option" data-value="ectomorph" data-question="q5">Hard to gain muscle</div>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-dark mt-3">Submit</button>
+    </form>
+  </main>
+
+  <script>
+    document.querySelectorAll('.option').forEach(option => {
+      option.addEventListener('click', () => {
+        const question = option.getAttribute('data-question');
+        document.querySelectorAll(`.option[data-question="${question}"]`).forEach(opt => opt.classList.remove('active'));
+        option.classList.add('active');
+        // Add hidden input to store the selected value
+        const form = document.getElementById('quizForm');
+        let input = form.querySelector(`input[name="${question}"]`);
+        if (!input) {
+          input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = question;
+          form.appendChild(input);
+        }
+        input.value = option.getAttribute('data-value');
+      });
+    });
+
+    document.getElementById('quizForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const requiredQuestions = ['q1', 'q2', 'q3', 'q4', 'q5'];
+      const formData = new FormData(event.target);
+      const answeredQuestions = [...formData.keys()];
+
+      // Check if all questions are answered
+      const unanswered = requiredQuestions.filter(q => !answeredQuestions.includes(q));
+      if (unanswered.length > 0) {
+        alert('Please answer all questions before submitting!');
+        return;
+      }
+
+      const answerCount = {
+        endomorph: 0,
+        mesomorph: 0,
+        ectomorph: 0
+      };
+
+      // Collect and count answers for each body type
+      for (let answer of formData.values()) {
+        if (answerCount.hasOwnProperty(answer)) {
+          answerCount[answer]++;
+        }
+      }
+
+      // Determine body type based on highest score
+      let bodyType = Object.keys(answerCount).reduce((a, b) =>
+        answerCount[a] > answerCount[b] ? a : b
+      );
+
+      // Redirect to result page with the determined body type
+      window.location.href = `result.html?bodyType=${bodyType}`;
+    });
+  </script>
+</body>
+</html>
+```

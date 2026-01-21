@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Body Type Result</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: url('bmiresult.jpg') no-repeat center center fixed; /* Replace with your image URL */
+      background-size: cover;
+      color: black;
+    }
+
+    header {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    #bodyType {
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 10px 20px;
+      border-radius: 10px;
+      display: inline-block;
+      color: black;
+      margin: 20px auto;
+    }
+
+    .text-container {
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .img-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .img-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">SWASTH SCALE</a>
+    </div>
+  </header>
+
+  <main class="container mt-5 text-center">
+    <h2 id="bodyType"></h2>
+    <div id="info" class="mt-4"></div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const bodyType = params.get('bodyType');
+
+    const bodyTypeData = {
+      endomorph: {
+        title: "Endomorph",
+        advantages: `
+          <ul>
+            <li><strong>1. Naturally Strong:</strong> High muscle mass potential.</li>
+            <li><strong>2. Good Power:</strong> Excellent for strength-based sports.</li>
+            <li><strong>3. Muscle Recovery:</strong> Recovers well post-exercise.</li>
+            <li><strong>4. Endurance:</strong> Suitable for activities requiring stamina.</li>
+            <li><strong>5. Easy Muscle Gain:</strong> Builds muscle faster.</li>
+            <li><strong>6. Thick Bone Structure:</strong> Adds stability.</li>
+            <li><strong>7. Full Curves:</strong> Appealing body shape.</li>
+            <li><strong>8. Good Energy Storage:</strong> Performs well in extended activities.</li>
+            <li><strong>9. Versatility:</strong> Adapts to varied fitness routines.</li>
+            <li><strong>10. Strong Immune System:</strong> Generally robust health.</li>
+          </ul>
+        `,
+        disadvantages: `
+          <ul>
+            <li><strong>1. Prone to Fat Gain:</strong> Higher tendency to gain fat.</li>
+            <li><strong>2. Slow Metabolism:</strong> Difficult to burn calories.</li>
+            <li><strong>3. Requires Strict Diet:</strong> Needs close monitoring.</li>
+            <li><strong>4. Harder to Stay Lean:</strong> Struggles with fat loss.</li>
+            <li><strong>5. Muscle Definition:</strong> Gains bulk rather than definition.</li>
+            <li><strong>6. Joint Stress:</strong> Weight impacts joint health.</li>
+            <li><strong>7. Cardiovascular Needs:</strong> Needs more cardio workouts.</li>
+            <li><strong>8. Energy Crashes:</strong> Can feel lethargic without exercise.</li>
+            <li><strong>9. Restricted Flexibility:</strong> Stiffer movements.</li>
+            <li><strong>10. Long-Term Maintenance:</strong> Requires lifelong diligence.</li>
+          </ul>
+        `,
+        image: "endomorph.jpg",  // Replace with actual image URL
+        explanation: "Endomorphs have a naturally higher percentage of body fat, with a larger, rounder physique. They tend to gain muscle mass more easily, but also struggle with fat loss. To maintain a healthy balance, endomorphs should focus on a combination of strength training and cardio, along with a strict diet. Although they may find it harder to stay lean, their strength and power in physical activities are remarkable. Regular exercise, proper diet control, and patience are essential to keeping their metabolism working efficiently and promoting overall health."
+      },
+      mesomorph: {
+        title: "Mesomorph",
+        advantages: `
+          <ul>
+            <li><strong>1. Athletic Build:</strong> Naturally toned physique.</li>
+            <li><strong>2. Muscle Gain:</strong> Gains muscle quickly and efficiently.</li>
+            <li><strong>3. Fat Loss:</strong> Loses fat with minimal effort.</li>
+            <li><strong>4. Adaptable:</strong> Excels in diverse sports and activities.</li>
+            <li><strong>5. Balanced Frame:</strong> Proportional body shape.</li>
+            <li><strong>6. High Energy Levels:</strong> Sustains physical activities.</li>
+            <li><strong>7. Quick Recovery:</strong> Recovers faster post-workout.</li>
+            <li><strong>8. Optimized Performance:</strong> Strong and agile.</li>
+            <li><strong>9. Visible Muscle Tone:</strong> Muscles are well-defined.</li>
+            <li><strong>10. Strong Foundation:</strong> Ideal for strength and speed training.</li>
+          </ul>
+        `,
+        disadvantages: `
+          <ul>
+            <li><strong>1. Fat Gain Potential:</strong> Gains fat if inactive.</li>
+            <li><strong>2. Overtraining Risk:</strong> High energy may lead to overexertion.</li>
+            <li><strong>3. Plateaus Quickly:</strong> Requires variety to improve.</li>
+            <li><strong>4. Maintenance Challenges:</strong> Needs effort to sustain results.</li>
+            <li><strong>5. High Expectations:</strong> Can lead to performance pressure.</li>
+            <li><strong>6. Balance Required:</strong> Risk of focusing solely on strength.</li>
+            <li><strong>7. Injury Risk:</strong> Pushing limits can cause strain.</li>
+            <li><strong>8. Dietary Sensitivity:</strong> Sensitive to excess calories.</li>
+            <li><strong>9. Long Recovery Times:</strong> From intense training sessions.</li>
+            <li><strong>10. Early Signs of Aging:</strong> If physical activity reduces.</li>
+          </ul>
+        `,
+        image: "mesomorph.jpg",  // Replace with actual image URL
+        explanation: "Mesomorphs are naturally muscular and athletic, with a balanced body shape. They gain muscle easily and can lose fat with minimal effort, making them highly adaptable to various physical activities. Mesomorphs excel in sports that require strength, endurance, and agility. They recover quickly from workouts and tend to maintain an overall good physique with the right combination of exercise and diet. However, they may struggle with fat gain when inactive and need to avoid overtraining. Regular exercise, proper nutrition, and variation in workouts help mesomorphs optimize their health and fitness."
+      },
+      ectomorph: {
+        title: "Ectomorph",
+        advantages: `
+          <ul>
+            <li><strong>1. Lean Physique:</strong> Naturally slim body.</li>
+            <li><strong>2. Fast Metabolism:</strong> Quickly burns calories.</li>
+            <li><strong>3. Minimal Fat Gain:</strong> Maintains weight easily.</li>
+            <li><strong>4. Agile and Light:</strong> Performs well in endurance sports.</li>
+            <li><strong>5. Lower Health Risks:</strong> Lower risk of obesity-related issues.</li>
+            <li><strong>6. Adaptable:</strong> Excels in bodyweight exercises.</li>
+            <li><strong>7. Defined Features:</strong> Visible muscle definition.</li>
+            <li><strong>8. Versatile Appearance:</strong> Clothes fit easily.</li>
+            <li><strong>9. Long-Limbed:</strong> Advantageous for sports like basketball.</li>
+            <li><strong>10. High Energy Levels:</strong> Performs well in high-intensity exercises.</li>
+          </ul>
+        `,
+        disadvantages: `
+          <ul>
+            <li><strong>1. Hard to Gain Weight:</strong> Needs high calorie intake.</li>
+            <li><strong>2. Muscle Growth Challenges:</strong> Struggles with bulking up.</li>
+            <li><strong>3. Low Strength Levels:</strong> Requires strength training.</li>
+            <li><strong>4. Fatigue:</strong> Can tire quickly during intense workouts.</li>
+            <li><strong>5. High Cardio Need:</strong> May require more calorie intake to avoid weight loss.</li>
+            <li><strong>6. Increased Injury Risk:</strong> Can lack muscle stability.</li>
+            <li><strong>7. Fragile Bones:</strong> May experience bone stress.</li>
+            <li><strong>8. Lower Strength Output:</strong> May struggle with weight training.</li>
+            <li><strong>9. Difficult Maintenance:</strong> Needs a tailored diet.</li>
+            <li><strong>10. Slow Muscle Definition:</strong> Takes time for muscle tone to appear.</li>
+          </ul>
+        `,
+        image: "ectomorph.jpg",  // Replace with actual image URL
+        explanation: "Ectomorphs are naturally slim with a fast metabolism, making them lean and agile. They can eat more calories without gaining fat but find it difficult to gain weight and muscle mass. While they excel in endurance activities, they may struggle to build strength and muscle definition. Ectomorphs require a high-calorie diet and focused strength training to promote muscle growth. Their metabolism is quick, so they should ensure they get enough calories to fuel their workouts and muscle-building efforts."
+      }
+    };
+
+    const bodyData = bodyTypeData[bodyType];
+
+    document.getElementById("bodyType").innerHTML = bodyData.title;
+    document.getElementById("info").innerHTML = `
+      <div class="img-container">
+        <img src="${bodyData.image}" alt="${bodyData.title}" />
+      </div>
+      <div class="text-container">
+        <h4>Advantages:</h4>
+        ${bodyData.advantages}
+      </div>
+      <div class="text-container">
+        <h4>Disadvantages:</h4>
+        ${bodyData.disadvantages}
+      </div>
+      <div class="text-container">
+        <h4>Explanation:</h4>
+        <p>${bodyData.explanation}</p>
+      </div>
+    `;
+  </script>
+</body>
+</html>
